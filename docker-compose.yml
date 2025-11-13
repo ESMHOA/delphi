@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  evolution-api:
+    image: atende/evolution-api:latest
+    container_name: evolution_api
+    restart: always
+    ports:
+      - "8080:8080" # API port
+    environment:
+      - "API_KEY=MySecretApiKey" # Change this to a secure key
+      - "AUTHENTICATION_TYPE=apikey"
+      - "DATABASE_ENABLED=true"
+      - "DATABASE_CONNECTION_URI=mongodb://mongodb:27017"
+      - "DATABASE_CONNECTION_DB_NAME=evolution_api"
+    depends_on:
+      - mongodb
+    volumes:
+      - evolution_store:/evolution/store
+      - evolution_instances:/evolution/instances
+
+  mongodb:
+    image: mongo:5.0
+    container_name: evolution_mongodb
+    restart: always
+    volumes:
+      - evolution_mongodb_data:/data/db
+
+volumes:
+  evolution_store:
+  evolution_instances:
+  evolution_mongodb_data:
